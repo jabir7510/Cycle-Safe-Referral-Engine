@@ -1,0 +1,41 @@
+[tool.poetry]
+name = "referral-engine"
+version = "1.0.0"
+description = "Cycle-Safe Referral Engine — FastAPI + PostgreSQL + Neo4j + Redis"
+authors = ["Referral Engine Team"]
+readme = "../README.md"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.30.6"}
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.35"}
+asyncpg = "^0.29.0"
+psycopg2-binary = "^2.9.9"
+alembic = "^1.13.3"
+redis = {extras = ["hiredis"], version = "^5.1.0"}
+celery = "^5.4.0"
+pydantic = "^2.9.2"
+pydantic-settings = "^2.5.2"
+python-dotenv = "^1.0.1"
+httpx = "^0.27.2"
+email-validator = "^2.2.0"
+faker = "^30.0.0"
+pytest = "^8.3.3"
+pytest-asyncio = "^0.24.0"
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+
+[tool.poetry.group.dev.dependencies]
+# No dependencies needed here for now as they are moved to main for container support
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
